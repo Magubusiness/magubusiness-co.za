@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Terms & Conditions | Magu Business Consultants</title>
+  <meta name="description" content="Professional Terms and Conditions governing services, payments, funding programmes, and client engagements." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #c8a84b;
+      --gold-dim: rgba(200,168,75,0.08);
+      --gold-border: rgba(200,168,75,0.25);
+      --dark: #07090f;
+      --dark2: #0e1220;
+      --dark3: #141826;
+      --white: #ffffff;
+      --white80: rgba(255,255,255,0.85);
+      --white60: rgba(255,255,255,0.6);
+      --white30: rgba(255,255,255,0.3);
+      --white10: rgba(255,255,255,0.06);
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      border-bottom: 0.5px solid var(--white10);
+      background: rgba(7,9,15,0.98);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .nav-brand {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--white60);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a.active {
+      color: var(--gold);
+      position: relative;
+    }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: var(--gold);
+    }
+    .nav-cta {
+      background: transparent;
+      color: var(--gold);
+      padding: 0.5rem 1.4rem;
+      border-radius: 4px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 0.5px solid var(--gold);
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--dark); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--white60);
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--dark2);
+      border-bottom: 0.5px solid var(--white10);
+      padding: 1.5rem 2rem;
+      gap: 1.25rem;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      z-index: 999;
+    }
+    .mobile-menu a {
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--white60);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .mobile-menu a.active { color: var(--gold); }
+    .mobile-menu.open { display: flex; }
+
+    .terms-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem;
+    }
+    .terms-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--white10);
+    }
+    .terms-header h1 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .terms-header .last-updated {
+      font-size: 0.85rem;
+      color: var(--white30);
+      letter-spacing: 0.1em;
+    }
+    .terms-header .company-tag {
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 1rem;
+    }
+    .terms-container h2 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--white10);
+      color: var(--gold);
+      letter-spacing: -0.01em;
+    }
+    .terms-container h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin: 1.5rem 0 0.75rem 0;
+      color: var(--white80);
+    }
+    .terms-container p {
+      margin-bottom: 0.9rem;
+      color: var(--white60);
+      line-height: 1.7;
+    }
+    .terms-container ul, .terms-container ol {
+      margin: 0.75rem 0 1.2rem 1.8rem;
+      color: var(--white60);
+    }
+    .terms-container li {
+      margin-bottom: 0.4rem;
+      color: var(--white60);
+    }
+    .terms-container strong {
+      color: var(--white80);
+      font-weight: 500;
+    }
+    .legal-note {
+      background: var(--gold-dim);
+      border-left: 3px solid var(--gold);
+      padding: 1.2rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0.5rem;
+      color: var(--white80);
+      font-size: 0.95rem;
+    }
+    .contact-box {
+      background: rgba(255,255,255,0.02);
+      border: 0.5px solid var(--white10);
+      border-radius: 0.75rem;
+      padding: 1.8rem;
+      text-align: center;
+      margin: 2rem 0 1.5rem;
+    }
+    .contact-box p { margin-bottom: 0.5rem; }
+    .contact-box a {
+      color: var(--gold);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .contact-box a:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+    .final-statement {
+      background: linear-gradient(135deg, var(--gold-dim) 0%, rgba(200,168,75,0.02) 100%);
+      border: 0.5px solid var(--gold-border);
+      border-radius: 0.75rem;
+      padding: 2rem;
+      text-align: center;
+      margin: 2rem 0 1.5rem;
+    }
+    .final-statement p {
+      color: var(--white80);
+      font-size: 1rem;
+      margin-bottom: 0;
+    }
+    .final-statement .gold-text {
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .copyright {
+      font-size: 0.7rem;
+      color: var(--white30);
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 0.5px solid var(--white10);
+    }
+
+    @media (max-width: 768px) {
+      .nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .terms-container { padding: 2rem 1.5rem; }
+      .terms-header h1 { font-size: 1.8rem; }
+      .terms-container h2 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-mark">M</div>
+      <span class="nav-brand">Magu Business</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="our-story.html">Our Story</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="index.html#packages">Packages</a></li>
+      <li><a href="index.html#bsrsa">BSRSA</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html" class="active">Terms</a></li>
+    </ul>
+    <button class="nav-cta" onclick="window.location.href='contact.html'">Get Started</button>
+    <button class="hamburger" id="hbg" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mob-menu">
+    <a href="our-story.html" onclick="closeMob()">Our Story</a>
+    <a href="index.html#services" onclick="closeMob()">Services</a>
+    <a href="pricing.html" onclick="closeMob()">Pricing</a>
+    <a href="index.html#packages" onclick="closeMob()">Packages</a>
+    <a href="index.html#bsrsa" onclick="closeMob()">BSRSA</a>
+    <a href="contact.html" onclick="closeMob()">Contact</a>
+    <a href="terms.html" onclick="closeMob()" class="active">Terms</a>
+    <button class="btn-primary" style="margin-top:0.5rem; background: var(--gold); color: var(--dark); padding: 0.7rem 1.5rem; border: none; font-family: inherit; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 4px;" onclick="closeMob();window.location.href='contact.html'">Get Started</button>
+  </div>
+
+  <div class="terms-container">
+    <div class="terms-header">
+      <h1>Terms and Conditions</h1>
+      <div class="last-updated">Last Updated: 2026</div>
+      <div class="company-tag">Magu Business Consultants (Pty) Ltd</div>
+    </div>
+
+    <h2>1. Introduction</h2>
+    <p>These Terms and Conditions (the "Agreement") govern all services, programmes, products, and engagements provided by <strong>Magu Business Consultants (Pty) Ltd</strong> ("the Company", "we", "us", or "our").</p>
+    <p>By purchasing any service, submitting any form, participating in any programme, or engaging with the Company in any capacity, you ("the Client", "User", or "Participant") confirm that:</p>
+    <ul>
+      <li>You have read, understood, and accepted these Terms;</li>
+      <li>You agree to be legally bound by this Agreement;</li>
+      <li>You are acting either in your personal capacity or on behalf of a registered business and its directors.</li>
+    </ul>
+
+    <h2>2. Company Overview</h2>
+    <p>Magu Business Consultants (Pty) Ltd is a registered South African private company providing business registration and compliance services, branding and digital identity development, strategic consulting and documentation, e-commerce setup and digital systems, coaching and masterclasses, and business funding facilitation programmes. All services are delivered on a professional, structured, and best-effort basis.</p>
+
+    <h2>3. Scope of Services</h2>
+    <h3>3.1 Service Phases</h3>
+    <p>The Company provides services across three structured phases: Establish (registration, branding, digital identity), Build (strategy, business plans, consulting), and Grow (e-commerce, coaching, masterclasses).</p>
+    <h3>3.2 Delivery Basis</h3>
+    <p>Services are delivered according to the selected package or pricing tier, agreed deliverables, and information provided by the Client.</p>
+    <h3>3.3 Company Rights</h3>
+    <p>The Company reserves the right to modify service structures, improve service delivery models, and refuse service where necessary.</p>
+
+    <h2>4. Client Responsibilities</h2>
+    <p>The Client agrees to provide accurate, complete, and truthful information, submit all required documentation on time, cooperate throughout the service process, and act in good faith in all engagements.</p>
+    <div class="legal-note">
+      <strong>Failure to comply may result in:</strong> delays in service delivery, suspension of services, or termination without refund.
+    </div>
+
+    <h2>5. Payments and Fees</h2>
+    <p>All fees are quoted in South African Rand (ZAR). Payments must be made in full unless otherwise agreed in writing. No work will commence until payment is confirmed. All fees exclude third-party costs (e.g., CIPC, domains, subscriptions) and are non-refundable unless explicitly stated otherwise. The Client is responsible for transaction fees, bank charges, and currency conversion costs.</p>
+
+    <h2>6. No Refund Policy</h2>
+    <p>All payments made to the Company are final. No refunds, reversals, or cancellations will be permitted once work has commenced or a service has been delivered or initiated. Exceptions may only be made at the sole discretion of the Company.</p>
+
+    <h2>7. Delivery and Timelines</h2>
+    <p>Delivery timelines are estimates and not guarantees. Delays may occur due to client delays, third-party systems (e.g., CIPC, SARS, Shopify), or operational factors beyond the Company's control. The Company shall not be liable for delays beyond its reasonable control.</p>
+
+    <h2>8. Business Funding Programmes</h2>
+    <p>The Company may facilitate or participate in funding initiatives (including the BSRSA Project). By applying for funding, you acknowledge that funding is not guaranteed, selection is based on internal criteria, and funding may be financial or non-financial. Funds will only be paid into a registered business bank account. The Company reserves the right to approve or reject applications, structure funding as needed, and adjust funding models.</p>
+
+    <h2>9. Programmes, Campaigns, and Initiatives</h2>
+    <p>The Company may operate programmes including the Business Starters Project, referral and cashback programmes, and masterclasses. Each programme may have separate Terms & Conditions. In the event of a conflict, programme-specific terms will apply.</p>
+
+    <h2>10. No Guarantees</h2>
+    <p>The Company does not guarantee business success, funding approval, revenue generation, profitability, or any specific client outcome. All services are tools, guidance, and structured support — results depend on the Client.</p>
+
+    <h2>11. Intellectual Property</h2>
+    <p>All materials created by the Company remain its intellectual property unless otherwise agreed in writing. The Client receives a usage licence for delivered work and may not resell, redistribute, or reproduce for commercial gain without permission.</p>
+
+    <h2>12. Confidentiality</h2>
+    <p>Both parties agree to maintain confidentiality of business information, strategies, and financial data. Confidential information may only be disclosed with consent or where required by law.</p>
+
+    <h2>13. Privacy</h2>
+    <p>The Company collects personal and business data for service delivery, communication, payment processing, and programme participation. The Company will not sell or share personal data with unrelated third parties. Data may be shared with regulatory bodies, payment processors, or legal authorities where required.</p>
+
+    <h2>14. Prohibited Conduct</h2>
+    <p>Clients may not provide false information, misrepresent the Company, engage in fraud or abuse of systems, or interfere with operations. Violation may result in immediate termination, forfeiture of benefits, and legal action.</p>
+
+    <h2>15. Limitation of Liability</h2>
+    <p>The Company operates on a best-effort basis. To the maximum extent permitted by law, the Company shall not be liable for indirect or consequential losses, loss of income or opportunity, or business failure. Total liability is limited to the amount paid for the service in question.</p>
+
+    <h2>16. Tax and Legal Compliance</h2>
+    <p>The Client is solely responsible for tax compliance, legal obligations, and regulatory filings. The Company does not act as a legal or tax authority unless explicitly contracted in writing.</p>
+
+    <h2>17. Third-Party Services</h2>
+    <p>The Company may use third-party platforms including CIPC, SARS, Shopify, and domain providers. The Company is not responsible for third-party downtime, policy changes, or external service failures.</p>
+
+    <h2>18. Termination</h2>
+    <p>The Company reserves the right to terminate services if these Terms are violated, misconduct occurs, or cooperation fails. Upon termination, no refunds will be issued and work completed remains billable.</p>
+
+    <h2>19. Amendments</h2>
+    <p>These Terms may be updated at any time. Continued use of services constitutes acceptance of updated Terms.</p>
+
+    <h2>20. Governing Law and Dispute Resolution</h2>
+    <p>These Terms are governed by the laws of the <strong>Republic of South Africa</strong>. Disputes shall first be resolved through good-faith negotiation. If unresolved, disputes will be referred to arbitration under AFSA (Arbitration Foundation of Southern Africa) in Johannesburg or Durban.</p>
+
+    <h2>21. General Provisions</h2>
+    <p>If any clause is invalid, the rest remain enforceable. This document constitutes the full agreement. Failure to enforce any clause does not waive rights.</p>
+
+    <div class="contact-box">
+      <p><strong>Magu Business Consultants (Pty) Ltd</strong></p>
+      <p>Email: <a href="mailto:info@magubusiness.co.za">info@magubusiness.co.za</a></p>
+      <p>Phone / WhatsApp: +27 62 928 3778</p>
+      <p>Website: <a href="https://linktr.ee/magubusiness" target="_blank" rel="noopener">linktr.ee/magubusiness</a></p>
+    </div>
+
+    <div class="final-statement">
+      <p><span class="gold-text">Magu Business Consultants</span> exists to bring <strong>Business Clarity</strong> and <strong>Professional Identity</strong> to entrepreneurs across South Africa.</p>
+      <p style="margin-top: 0.75rem; font-size: 0.9rem;">By engaging with our services, you are entering a structured system designed to help you build a credible, fundable, and sustainable business — step by step.</p>
+    </div>
+
+    <div class="copyright">
+      © Magu Business Consultants (Pty) Ltd — All rights reserved
+    </div>
+  </div>
+
+  <script>
+    var hbg = document.getElementById('hbg');
+    var mob = document.getElementById('mob-menu');
+    hbg.addEventListener('click', function () {
+      mob.classList.toggle('open');
+    });
+    function closeMob() {
+      mob.classList.remove('open');
+    }
+  </script>
+</body>
+</html>

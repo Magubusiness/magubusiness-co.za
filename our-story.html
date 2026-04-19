@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Our Story | Magu Business Consultants</title>
+  <meta name="description" content="Building the infrastructure for African success. Founded in 2023, Magu Business Consultants provides structure, credibility, and access for South African entrepreneurs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #c8a84b;
+      --gold-light: #dbbc6e;
+      --gold-dim: rgba(200,168,75,0.08);
+      --gold-border: rgba(200,168,75,0.25);
+      --dark: #07090f;
+      --dark2: #0e1220;
+      --dark3: #141826;
+      --dark-card: #0a0e18;
+      --white: #ffffff;
+      --white80: rgba(255,255,255,0.85);
+      --white60: rgba(255,255,255,0.6);
+      --white40: rgba(255,255,255,0.4);
+      --white30: rgba(255,255,255,0.3);
+      --white10: rgba(255,255,255,0.06);
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Navigation Bar (matching all pages) */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      border-bottom: 0.5px solid var(--white10);
+      background: rgba(7,9,15,0.98);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .nav-brand {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--white60);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a.active {
+      color: var(--gold);
+      position: relative;
+    }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: var(--gold);
+    }
+    .nav-cta {
+      background: transparent;
+      color: var(--gold);
+      padding: 0.5rem 1.4rem;
+      border-radius: 4px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 0.5px solid var(--gold);
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--dark); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--white60);
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--dark2);
+      border-bottom: 0.5px solid var(--white10);
+      padding: 1.5rem 2rem;
+      gap: 1.25rem;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      z-index: 999;
+    }
+    .mobile-menu a {
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--white60);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .mobile-menu a.active { color: var(--gold); }
+    .mobile-menu.open { display: flex; }
+
+    /* Hero Section - matching pricing/contact page style */
+    .hero-section {
+      padding: 5rem 4rem 3rem;
+      text-align: center;
+      border-bottom: 0.5px solid var(--white10);
+    }
+    .hero-section .section-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .hero-section h1 {
+      font-size: 44px;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .hero-section .hero-subtitle {
+      font-size: 1rem;
+      color: var(--white60);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Main Container */
+    .story-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem;
+    }
+
+    /* Text Styles - matching pricing page */
+    .story-container p {
+      margin-bottom: 1.25rem;
+      color: var(--white80);
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    .story-container h2 {
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin: 2rem 0 1rem;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+
+    /* Leadership Card - matching package card style */
+    .leadership-card {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+      margin: 2.5rem 0;
+      background: var(--dark-card);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 0.5px solid var(--white10);
+      transition: all 0.3s ease;
+    }
+    .leadership-card:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-2px);
+    }
+    .image-placeholder {
+      background: linear-gradient(135deg, var(--dark3) 0%, var(--dark2) 100%);
+      border-radius: 12px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 0.5px solid var(--white10);
+      position: relative;
+      overflow: hidden;
+    }
+    .image-placeholder::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(200,168,75,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .image-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+      color: var(--gold);
+    }
+    .image-text {
+      font-size: 0.8rem;
+      color: var(--white40);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .image-note {
+      font-size: 0.7rem;
+      color: var(--white30);
+      margin-top: 0.5rem;
+    }
+    .leadership-content h3 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+    .leadership-content p {
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* Toolkit Cards - matching package card style */
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--white10);
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 2rem 0;
+    }
+    .toolkit-card {
+      background: var(--dark-card);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .toolkit-card:hover {
+      background: var(--dark3);
+      transform: translateY(-2px);
+    }
+    .toolkit-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+    .toolkit-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--white);
+      letter-spacing: 0.05em;
+    }
+    .toolkit-card p {
+      font-size: 0.85rem;
+      color: var(--white60);
+      margin-bottom: 0;
+    }
+
+    /* Belief Cards - matching package card style */
+    .belief-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--white10);
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 2rem 0;
+    }
+    .belief-card {
+      background: var(--dark-card);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .belief-card:hover {
+      background: var(--dark3);
+      transform: translateY(-2px);
+    }
+    .belief-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+    .belief-card p {
+      font-size: 0.95rem;
+      margin-bottom: 0;
+      color: var(--white80);
+    }
+    .belief-card strong {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* Quote Box - matching contact page quote style */
+    .closing-quote {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 2rem;
+      background: linear-gradient(135deg, var(--gold-dim) 0%, rgba(200,168,75,0.02) 100%);
+      border-radius: 16px;
+      border: 0.5px solid var(--gold-border);
+    }
+    .closing-quote p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .closing-quote .signature {
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Divider */
+    .hr {
+      border: none;
+      border-top: 0.5px solid var(--white10);
+      margin: 2rem 0;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 0.5px solid var(--white10);
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .footer-left {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white30);
+    }
+    .footer-right {
+      font-size: 10px;
+      color: rgba(255,255,255,0.18);
+      text-align: right;
+      line-height: 1.7;
+    }
+    .footer-right a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-right a:hover {
+      color: var(--gold);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav {
+        padding: 1rem 1.5rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .hero-section {
+        padding: 3rem 1.5rem 2rem;
+      }
+      .hero-section h1 {
+        font-size: 32px;
+      }
+      .hero-section .hero-subtitle {
+        font-size: 14px;
+      }
+      .story-container {
+        padding: 2rem 1.5rem;
+      }
+      .leadership-card {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+      }
+      .image-placeholder {
+        max-width: 240px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .toolkit-grid, .belief-grid {
+        grid-template-columns: 1fr;
+        gap: 1px;
+      }
+      .toolkit-card, .belief-card {
+        padding: 1.5rem;
+      }
+      .story-container h2 {
+        font-size: 1.4rem;
+      }
+      .closing-quote {
+        padding: 1.5rem;
+      }
+      .closing-quote p {
+        font-size: 1rem;
+      }
+      .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+      }
+      .footer-right {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-section h1 {
+        font-size: 28px;
+      }
+      .story-container p {
+        font-size: 0.9rem;
+      }
+      .leadership-content h3 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="nav">
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-mark">M</div>
+      <span class="nav-brand">Magu Business</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="our-story.html" class="active">Our Story</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="index.html#packages">Packages</a></li>
+      <li><a href="index.html#bsrsa">BSRSA</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms</a></li>
+    </ul>
+    <button class="nav-cta" onclick="window.location.href='contact.html'">Get Started</button>
+    <button class="hamburger" id="hbg" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mob-menu">
+    <a href="our-story.html" onclick="closeMob()" class="active">Our Story</a>
+    <a href="index.html#services" onclick="closeMob()">Services</a>
+    <a href="pricing.html" onclick="closeMob()">Pricing</a>
+    <a href="index.html#packages" onclick="closeMob()">Packages</a>
+    <a href="index.html#bsrsa" onclick="closeMob()">BSRSA</a>
+    <a href="contact.html" onclick="closeMob()">Contact</a>
+    <a href="terms.html" onclick="closeMob()">Terms</a>
+    <button class="btn-primary" style="margin-top:0.5rem; background: var(--gold); color: var(--dark); padding: 0.7rem 1.5rem; border: none; font-family: inherit; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 4px;" onclick="closeMob();window.location.href='contact.html'">Get Started</button>
+  </div>
+
+  <!-- HERO SECTION (matching pricing/contact page style) -->
+  <section class="hero-section">
+    <div class="section-label">Our Story</div>
+    <h1>Building the Infrastructure<br>for African Success</h1>
+    <div class="hero-subtitle">Founded in 2023, Magu Business Consultants provides structure, credibility, and access for South African entrepreneurs.</div>
+  </section>
+
+  <div class="story-container">
+    <!-- Opening paragraphs -->
+    <p>Founded in 2023, Magu Business Consultants was born from a singular, urgent mission: to provide South African entrepreneurs with the structure, credibility, and access they need to thrive.</p>
+
+    <p>We recognized that the primary barrier to success isn't a lack of ambition—it's a gap in access. Across the nation, thousands of visionaries possess the drive to build, but lack the professional systems and strategic guidance required to transition from a bold idea to a sustainable enterprise. Magu was built to bridge that divide.</p>
+
+    <!-- Leadership Card (matching package card style) -->
+    <div class="leadership-card">
+      <div class="image-placeholder">
+        <div class="image-icon">◈</div>
+        <div class="image-text">Sandile Gumede</div>
+        <div class="image-note">Founder & Principal Strategist</div>
+      </div>
+      <div class="leadership-content">
+        <h3>Leadership & Vision: Sandile Gumede</h3>
+        <p>At the heart of this mission is Sandile Gumede, the driving force behind Magu Business Consultants. As a consultant and strategist, Sandile recognized that for South African businesses to compete globally, they first needed to master the fundamentals locally.</p>
+        <p>His vision for Magu is rooted in the belief that every entrepreneur deserves a fair shot at success. By combining technical expertise with a deep understanding of the local economic landscape, Sandile has positioned Magu not just as a consultancy, but as a catalyst for professional transformation.</p>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <!-- From Vision to Venture -->
+    <h2>From Vision to Venture</h2>
+    <p>Our focus is straightforward: we transform informal concepts into structured, fundable, and operational realities. We equip entrepreneurs with the essential toolkit for the modern market:</p>
+
+    <!-- Toolkit Cards (matching package card style) -->
+    <div class="toolkit-grid">
+      <div class="toolkit-card">
+        <div class="toolkit-icon">◈</div>
+        <h4>Foundation</h4>
+        <p>Business registration and professional branding</p>
+      </div>
+      <div class="toolkit-card">
+        <div class="toolkit-icon">◈</div>
+        <h4>Strategy</h4>
+        <p>Growth systems and bespoke consulting</p>
+      </div>
+      <div class="toolkit-card">
+        <div class="toolkit-icon">◈</div>
+        <h4>Capital</h4>
+        <p>Funding readiness and investment positioning</p>
+      </div>
+    </div>
+
+    <p>Every service we provide is a deliberate step toward clarity, purpose, and long-term scalability.</p>
+
+    <div class="hr"></div>
+
+    <!-- A New Economic Model -->
+    <h2>A New Economic Model</h2>
+    <p>Our impact extends beyond traditional consulting. Through the Business Starters™ Project, we are pioneering a collaborative economic model rooted in the philosophy of <strong style="color: var(--gold);">"people funding people."</strong> We believe that when structured systems meet community-driven support, real opportunity scales.</p>
+
+    <!-- Belief Cards (matching package card style) -->
+    <div class="belief-grid">
+      <div class="belief-card">
+        <div class="belief-icon">◈</div>
+        <p><strong>Growth</strong> requires structure.</p>
+      </div>
+      <div class="belief-card">
+        <div class="belief-icon">◈</div>
+        <p><strong>Funding</strong> requires credibility.</p>
+      </div>
+      <div class="belief-card">
+        <div class="belief-icon">◈</div>
+        <p><strong>Survival</strong> requires guidance.</p>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <!-- Your Partner in Growth -->
+    <h2>Your Partner in Growth</h2>
+    <p>Today, Magu Business Consultants is more than a service provider; we are a dedicated partner in the entrepreneurial journey. We don't just build businesses—we build legacies that last.</p>
+
+    <!-- Closing Quote (matching contact page quote style) -->
+    <div class="closing-quote">
+      <p>Business Clarity. Professional Identity.</p>
+      <div class="signature">— Magu Business Consultants</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">Magu Business Consultants (Pty) Ltd · Est. 2023</div>
+    <div class="footer-right">
+      Reg. No. 2023/889153/07 · info@magubusiness.co.za · +27 62 928 3778<br />
+      © 2025 All rights reserved · <a href="terms.html">Terms &amp; Conditions</a>
+    </div>
+  </footer>
+
+  <script>
+    var hbg = document.getElementById('hbg');
+    var mob = document.getElementById('mob-menu');
+    hbg.addEventListener('click', function () {
+      mob.classList.toggle('open');
+    });
+    function closeMob() {
+      mob.classList.remove('open');
+    }
+  </script>
+</body>
+</html>
